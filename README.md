@@ -28,3 +28,22 @@ Pakai channel privat khusus pengelola. FILES = tempat file template premium, ORD
 - Uji lokal: npm i -g netlify-cli && npm i && netlify dev
 - Database Blobs cocok untuk skala kecil-menengah. Jika ramai, pindah ke Supabase/Neon.
 - Ganti kontak support di Dashboard Pengelola > Pengaturan.
+
+## Logo
+Ganti `public/logo.png` (tampilan web, avatar dan ikon embed Discord) dan `public/favicon.png` (64x64).
+
+## Discord: tag kreator, tag staff, role otomatis
+- Kreator wajib mengisi ID Discord saat mendaftar (angka 17-20 digit) dan harus sudah join server Nexora.
+- Saat desain dipesan: pesan di Discord men-tag kreator (`<@id>`) dan role staff.
+- Tag staff: buat role staff, aktifkan Developer Mode, klik kanan role > Copy Role ID, isi `DISCORD_ROLE_STAFF`.
+- Role kreator otomatis saat disetujui (dicabut saat dibekukan/banned), butuh bot:
+  1. discord.com/developers/applications > New Application > Bot > Reset Token (isi `DISCORD_BOT_TOKEN`).
+  2. Undang bot ke server dengan izin "Manage Roles" (OAuth2 > URL Generator > scope `bot`).
+  3. Di Server Settings > Roles, geser role bot DI ATAS role kreator, lalu isi `DISCORD_ROLE_CREATOR` dan `DISCORD_GUILD_ID`.
+  Tanpa bot, semua fitur lain tetap jalan; pengelola memberi role manual.
+
+## Notifikasi WhatsApp ke HP admin
+Isi `WA_PHONE` (format 628xxx) lalu pilih penyedia:
+- Fonnte (fonnte.com): daftar, sambungkan nomor pengirim, `WA_PROVIDER=fonnte`, `WA_TOKEN=<token>`.
+- CallMeBot (gratis, untuk nomor pribadi): ikuti petunjuk di callmebot.com/blog/free-api-whatsapp-messages, `WA_PROVIDER=callmebot`, `WA_API_KEY=<apikey>`.
+WA dikirim untuk: pesanan baru, report, penarikan, pendaftar kreator, dan template baru. Keduanya layanan pihak ketiga tidak resmi dari WhatsApp; cek batas kuota paket gratisnya.
